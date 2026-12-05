@@ -27,8 +27,12 @@ export const ProSubscriptionCard: React.FC = () => {
     if (!token || !isBuyerOrOwner) return;
     getMySubscriptionApi(token)
       .then((res) => {
+        if (!res || Array.isArray(res)) {
+          setSubscription(null);
+          return;
+        }
         setSubscription(res);
-        if (res && res.status === 'pending_payment') {
+        if (res.status === 'pending_payment') {
           setPendingSub(res);
         }
       })
@@ -143,7 +147,7 @@ export const ProSubscriptionCard: React.FC = () => {
         <form onSubmit={handleVerify} className="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
           <div className="flex-1">
             <label className="block text-xs font-semibold text-ink-900 mb-1">
-              স্যান্ডবক্স OTP / রেফারেন্স ({pendingSub.gateway.toUpperCase()})
+              স্যান্ডবক্স OTP / রেফারেন্স ({(pendingSub.gateway || 'bkash').toUpperCase()})
             </label>
             <input
               type="text"
