@@ -40,7 +40,7 @@ export const Login: React.FC = () => {
     resetPassword,
   } = useAuth();
 
-  const [authMode, setAuthMode] = useState<'otp' | 'password' | 'forgot-password'>('otp');
+  const [authMode, setAuthMode] = useState<'otp' | 'password' | 'forgot-password'>('password');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -643,6 +643,42 @@ export const Login: React.FC = () => {
             <Button type="submit" variant="primary" size="lg" fullWidth isLoading={isSubmitting}>
               লগ ইন করুন
             </Button>
+
+            {/* Static Round 1 Prototype Quick Demo Logins */}
+            <div className="p-3.5 rounded-xl bg-leaf-100/70 border border-leaf-500/30 space-y-2.5 text-xs">
+              <p className="font-bold text-forest-900">
+                ডেমো লগইন (১ ক্লিকে টেস্ট করুন • যেকোনো পাসওয়ার্ড কাজ করবে):
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { label: 'কৃষক (01712345678)', phone: '01712345678' },
+                  { label: 'প্রো ক্রেতা (01711111111)', phone: '01711111111' },
+                  { label: 'যন্ত্র মালিক (01722222222)', phone: '01722222222' },
+                  { label: 'অ্যাডমিন (01700000000)', phone: '01700000000' },
+                ].map((d) => (
+                  <button
+                    key={d.phone}
+                    type="button"
+                    disabled={isSubmitting}
+                    onClick={async () => {
+                      setPhone(d.phone);
+                      setPassword('Demo@1234');
+                      setErrorMsg(null);
+                      setIsSubmitting(true);
+                      try {
+                        await login(d.phone, 'Demo@1234');
+                        navigate('/app');
+                      } finally {
+                        setIsSubmitting(false);
+                      }
+                    }}
+                    className="min-h-[40px] px-2.5 py-1.5 rounded-lg bg-canvas border border-line-200 text-forest-900 font-semibold hover:border-forest-700 text-left transition-colors"
+                  >
+                    {d.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </form>
         )}
 
