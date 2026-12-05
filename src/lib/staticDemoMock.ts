@@ -114,41 +114,55 @@ const DEMO_EQUIPMENT = [
     id: 'demo-eq-1',
     ownerId: 'demo-owner-1',
     ownerName: 'আলম এগ্রো সার্ভিস',
+    isOwnerVerified: true,
     name: 'কুবোটা পাওয়ার টিলার (১২ হর্স)',
     equipmentType: 'power_tiller',
+    description: 'জমি চাষের জন্য প্রস্তুত ডিজেল পাওয়ার টিলার।',
     priceAmount: 650,
     priceUnit: 'per_hour',
     district: 'বগুড়া',
     upazila: 'শেরপুর',
-    approxLatitude: 24.85,
-    approxLongitude: 89.37,
-    distanceKm: 2.4,
-    rankingScore: 0.18,
-    normalizedPriceScore: 0.1,
-    normalizedDistanceScore: 0.33,
+    serviceRadiusKm: 15,
     isAvailable: true,
+    isPaused: false,
+    approximateLat: 24.85,
+    approximateLon: 89.37,
     averageRating: 4.8,
-    ratingCount: 14,
+    reviewCount: 14,
+    createdAt: '2026-12-01T08:00:00Z',
+    ranking: {
+      priceScore: 0.1,
+      distanceScore: 0.33,
+      rankingScore: 0.18,
+      distanceKm: 2.4,
+    },
   },
   {
     id: 'demo-eq-2',
     ownerId: 'demo-owner-2',
     ownerName: 'সবুজ যন্ত্র ভাণ্ডার',
+    isOwnerVerified: true,
     name: 'ইয়ানমার কম্বাইন হারভেস্টার',
     equipmentType: 'harvester',
+    description: 'দ্রুত ধান কাটা ও মাড়াইয়ের জন্য আধুনিক হারভেস্টার।',
     priceAmount: 2500,
     priceUnit: 'per_acre',
     district: 'বগুড়া',
     upazila: 'সদর',
-    approxLatitude: 24.87,
-    approxLongitude: 89.39,
-    distanceKm: 4.8,
-    rankingScore: 0.34,
-    normalizedPriceScore: 0.3,
-    normalizedDistanceScore: 0.42,
+    serviceRadiusKm: 25,
     isAvailable: true,
+    isPaused: false,
+    approximateLat: 24.87,
+    approximateLon: 89.39,
     averageRating: 4.6,
-    ratingCount: 9,
+    reviewCount: 9,
+    createdAt: '2026-12-02T08:00:00Z',
+    ranking: {
+      priceScore: 0.3,
+      distanceScore: 0.42,
+      rankingScore: 0.34,
+      distanceKm: 4.8,
+    },
   },
 ];
 
@@ -250,8 +264,8 @@ export function installStaticDemoFetch(): void {
 
     if (path === '/api/v1/knowledge/bulletins') return jsonResponse(DEMO_BULLETINS);
     if (path === '/api/v1/admin/bulletins') return jsonResponse(DEMO_BULLETINS);
-    if (path === '/api/v1/crop-listings') {
-      return jsonResponse({ items: DEMO_CROP_LISTINGS, total: DEMO_CROP_LISTINGS.length });
+    if (path === '/api/v1/crop-listings' || path === '/api/v1/crop-listings/my') {
+      return jsonResponse(DEMO_CROP_LISTINGS);
     }
     if (path === '/api/v1/crop-listings/orders/me' || path === '/api/v1/crop-listings/orders/my') {
       return jsonResponse([]);
@@ -353,8 +367,8 @@ export function installStaticDemoFetch(): void {
         createdAt: new Date().toISOString(),
       });
     }
-    if (path === '/api/v1/equipment') {
-      return jsonResponse({ items: DEMO_EQUIPMENT, total: DEMO_EQUIPMENT.length });
+    if (path === '/api/v1/equipment' || path === '/api/v1/equipment/my') {
+      return jsonResponse(DEMO_EQUIPMENT);
     }
     if (path === '/api/v1/knowledge') {
       return jsonResponse({
