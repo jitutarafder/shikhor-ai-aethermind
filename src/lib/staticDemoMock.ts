@@ -281,6 +281,58 @@ export function installStaticDemoFetch(): void {
       ]);
     }
     if (path === '/api/v1/payments/subscriptions/me') return jsonResponse(null);
+    if (path === '/api/v1/crop-cases/districts') {
+      return jsonResponse([
+        { nameBn: 'বগুড়া', nameEn: 'Bogura', zone: 'barind', zoneBn: 'বরেন্দ্র অঞ্চল' },
+        { nameBn: 'দিনাজপুর', nameEn: 'Dinajpur', zone: 'northern', zoneBn: 'উত্তরাঞ্চল' },
+        { nameBn: 'রাজশাহী', nameEn: 'Rajshahi', zone: 'barind', zoneBn: 'বরেন্দ্র অঞ্চল' },
+        { nameBn: 'ঢাকা', nameEn: 'Dhaka', zone: 'central', zoneBn: 'মধ্যাঞ্চল' },
+      ]);
+    }
+    if (path === '/api/v1/crop-cases/seasonal-advisory') {
+      return jsonResponse({
+        districtBn: 'বগুড়া',
+        districtEn: 'Bogura',
+        zone: 'barind',
+        zoneBn: 'বরেন্দ্র ও করতোয়া অববাহিকা',
+        soilTypeBn: 'দোআঁশ ও এঁটেল-দোআঁশ মাটি',
+        climateNoteBn: 'রবি ও বোরো মৌসুমে আলু, ধান ও সবজি চাষের জন্য উপযোগী।',
+        season: 'boro',
+        seasonBn: 'বোরো মৌসুম',
+        seasonMonthsBn: 'নভেম্বর – মে',
+        autoDetectedSeason: true,
+        recommendedCrops: [
+          {
+            cropBn: 'বোরো ধান (ব্রি ধান-২৮ / ২৯ / ৮৯)',
+            varietiesBn: 'ব্রি ধান-৮৯, ব্রি ধান-৯২, ব্রি ধান-২৮',
+            sowingWindowBn: 'নভেম্বর – ডিসেম্বর (বীজতলা)',
+            noteBn: 'শীত সহনশীল জাত ও পরিমিত সেচ ব্যবস্থাপনা অনুসরণ করুন।',
+          },
+          {
+            cropBn: 'গোল আলু ও সরিষা',
+            varietiesBn: 'ডায়মন্ড, কার্ডিনাল, বারি সরিষা-১৪',
+            sowingWindowBn: 'নভেম্বর – ডিসেম্বর',
+            noteBn: 'নাবি ধসা রোগ প্রতিরোধে আবহাওয়া পূর্বাভাস দেখে পরিচর্যা করুন।',
+          },
+        ],
+        careChecklistBn: [
+          'বীজতলায় ঠাণ্ডাজনিত ক্ষতি এড়াতে রাতে হালকা পানি ধরে রাখুন।',
+          'সুষম মাত্রায় ইউরিয়া, টিএসপি ও পটাশ সার ব্যবহার করুন।',
+        ],
+        seasonalRisksBn: [
+          'ঘন কুয়াশা ও শৈত্যপ্রবাহে ধানের চারা ও আলুতে ছত্রাকজনিত রোগের ঝুঁকি।',
+        ],
+        reviewedSource: 'BRRI ও BARC অনুমোদিত মৌসুমি গাইড (Round 1 প্রোটোটাইপ)',
+        suitabilityLevel: 'high',
+        suitabilityLabelBn: 'উচ্চ উপযোগী',
+        suitabilityMapUrl: '/maps/barc_boro_suitability.jpg',
+        locationSource: 'default',
+        disclaimer: 'এটি সিদ্ধান্ত সহায়ক পরামর্শ; জরুরি রোগের ক্ষেত্রে স্থানীয় SAAO-এর পরামর্শ নিন।',
+      });
+    }
+    if (path === '/api/v1/weather/reminders') return jsonResponse([]);
+    if (path === '/api/v1/weather/check-alerts') return jsonResponse({ alerts: [] });
+    if (path === '/api/v1/weather/machinery-advisory') return jsonResponse({ advisories: [] });
     if (path === '/api/v1/admin/metrics') {
       return jsonResponse({
         totalUsers: 12,
