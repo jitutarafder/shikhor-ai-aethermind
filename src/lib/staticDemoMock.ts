@@ -253,8 +253,106 @@ export function installStaticDemoFetch(): void {
     if (path === '/api/v1/crop-listings') {
       return jsonResponse({ items: DEMO_CROP_LISTINGS, total: DEMO_CROP_LISTINGS.length });
     }
-    if (path === '/api/v1/crop-listings/orders/me') return jsonResponse([]);
+    if (path === '/api/v1/crop-listings/orders/me' || path === '/api/v1/crop-listings/orders/my') {
+      return jsonResponse([]);
+    }
+    if (path === '/api/v1/crop-listings/orders' && init?.method === 'POST') {
+      let body: Record<string, unknown> = {};
+      try {
+        body = init.body ? JSON.parse(String(init.body)) : {};
+      } catch {
+        // ignore
+      }
+      const qty = Number(body.quantity_ordered || 1);
+      const totalBdt = Math.round(qty * 1250);
+      return jsonResponse(
+        {
+          id: `demo-order-${Date.now()}`,
+          cropListingId: String(body.crop_listing_id || 'demo-crop-1'),
+          buyerId: 'demo-user-buyer',
+          farmerId: 'demo-farmer-1',
+          cropName: 'বোরো ধান ব্রি-২৮',
+          quantityOrdered: qty,
+          quantityUnit: 'maund',
+          totalAmountPaisa: totalBdt * 100,
+          amountBdt: totalBdt,
+          platformFeePaisa: Math.round(totalBdt * 2),
+          platformFeeBdt: Math.round(totalBdt * 0.02),
+          currency: 'BDT',
+          gateway: String(body.gateway || 'bkash'),
+          paymentStatus: 'pending_verification',
+          orderStatus: 'pending_payment',
+          idempotencyKey: String(body.idempotency_key || 'demo-idem'),
+          gatewayPaymentId: 'DEMO-PAY-101',
+          gatewayTrxId: null,
+          deliveryNote: body.delivery_note ? String(body.delivery_note) : null,
+          createdAt: new Date().toISOString(),
+        },
+        201
+      );
+    }
+    if (path.startsWith('/api/v1/crop-listings/orders/') && path.endsWith('/verify-payment')) {
+      return jsonResponse({
+        id: path.split('/')[5] || 'demo-order-1',
+        cropListingId: 'demo-crop-1',
+        buyerId: 'demo-user-buyer',
+        farmerId: 'demo-farmer-1',
+        cropName: 'বোরো ধান ব্রি-২৮',
+        quantityOrdered: 2,
+        quantityUnit: 'maund',
+        totalAmountPaisa: 250000,
+        amountBdt: 2500,
+        platformFeePaisa: 5000,
+        platformFeeBdt: 50,
+        currency: 'BDT',
+        gateway: 'bkash',
+        paymentStatus: 'paid',
+        orderStatus: 'confirmed',
+        idempotencyKey: 'demo-idem',
+        gatewayPaymentId: 'DEMO-PAY-101',
+        gatewayTrxId: 'TRX-BK-DEMO2026',
+        deliveryNote: 'নিজে সংগ্রহ (৳০ ডেলিভারি চার্জ • শেরপুর, বগুড়া)',
+        createdAt: new Date().toISOString(),
+      });
+    }
     if (path === '/api/v1/crop-listings/saved-searches') return jsonResponse([]);
+    if (path === '/api/v1/payments/subscriptions' && init?.method === 'POST') {
+      return jsonResponse(
+        {
+          id: 'demo-sub-1',
+          userId: 'demo-user-buyer',
+          tier: 'buyer_pro',
+          tierLabelBn: 'ভেরিফায়েড প্রো ক্রেতা (৳৩০০/মাস)',
+          pricePaisa: 30000,
+          priceBdt: 300,
+          currency: 'BDT',
+          gateway: 'bkash',
+          status: 'pending_payment',
+          gatewayTrxId: null,
+          startsAt: null,
+          expiresAt: null,
+          createdAt: new Date().toISOString(),
+        },
+        201
+      );
+    }
+    if (path.startsWith('/api/v1/payments/subscriptions/') && path.endsWith('/verify')) {
+      return jsonResponse({
+        id: 'demo-sub-1',
+        userId: 'demo-user-buyer',
+        tier: 'buyer_pro',
+        tierLabelBn: 'ভেরিফায়েড প্রো ক্রেতা (৳৩০০/মাস)',
+        pricePaisa: 30000,
+        priceBdt: 300,
+        currency: 'BDT',
+        gateway: 'bkash',
+        status: 'active',
+        gatewayTrxId: 'TRX-BK-PRO2026',
+        startsAt: new Date().toISOString(),
+        expiresAt: new Date(Date.now() + 30 * 86400000).toISOString(),
+        createdAt: new Date().toISOString(),
+      });
+    }
     if (path === '/api/v1/equipment') {
       return jsonResponse({ items: DEMO_EQUIPMENT, total: DEMO_EQUIPMENT.length });
     }
@@ -333,6 +431,63 @@ export function installStaticDemoFetch(): void {
     if (path === '/api/v1/weather/reminders') return jsonResponse([]);
     if (path === '/api/v1/weather/check-alerts') return jsonResponse({ alerts: [] });
     if (path === '/api/v1/weather/machinery-advisory') return jsonResponse({ advisories: [] });
+    if (path === '/api/v1/weather/plan') {
+      return jsonResponse({
+        location: {
+          district: 'বগুড়া',
+          upazila: 'শেরপুর',
+          approximateLat: 24.85,
+          approximateLon: 89.37,
+        },
+        facts: {
+          timestamp: new Date().toISOString(),
+          temperatureC: 24,
+          feelsLikeC: 25,
+          relativeHumidity: 68,
+          precipitationProbability: 15,
+          precipitationMm: 0,
+          windSpeedKmh: 9,
+          windGustKmh: 14,
+          weatherCode: 1,
+          weatherDescriptionBn: 'হালকা রৌদ্রোজ্জ্বল ও অনুকূল আবহাওয়া',
+        },
+        activityWindows: [
+          {
+            activityType: 'irrigation',
+            titleBn: 'সেচ ও সার প্রয়োগ',
+            suitability: 'suitable',
+            reasonSummaryBn: 'আগামী ২৪ ঘণ্টায় ভারী বৃষ্টির সম্ভাবনা কম এবং বাতাস স্বাভাবিক।',
+            guidanceBn: 'সকাল বা বিকেলে জমিতে পরিমিত সেচ ও উপরি সার প্রয়োগ করা যাবে।',
+            riskFactors: [],
+          },
+          {
+            activityType: 'spraying',
+            titleBn: 'কীটনাশক / বালাইনাশক স্প্রে',
+            suitability: 'suitable',
+            reasonSummaryBn: 'বাতাসের গতিবেগ ১০ কিমি/ঘণ্টার নিচে থাকায় স্প্রে করার উপযুক্ত সময়।',
+            guidanceBn: 'বিকেলে হালকা রোদে অনুমোদিত মাত্রায় স্প্রে করুন।',
+            riskFactors: [],
+          },
+        ],
+        threeDayForecast: [],
+        equipmentWarnings: [],
+        providerName: 'Static Round 1 Prototype',
+        attribution: 'Open-Meteo / Weather Adapter (Preview)',
+        providerTimestamp: new Date().toISOString(),
+        isStale: false,
+        staleReason: null,
+      });
+    }
+    if (path === '/api/v1/jobs/stats') {
+      return jsonResponse({ pending: 1, processing: 0, completed: 4, failed: 0, dlq: 0 });
+    }
+    if (path === '/api/v1/pilot/metrics') {
+      return jsonResponse({
+        totalRegisteredFarmers: 6,
+        totalCropCasesSubmitted: 4,
+        goNoGoReadiness: 'pilot_ready',
+      });
+    }
     if (path === '/api/v1/admin/metrics') {
       return jsonResponse({
         totalUsers: 12,
