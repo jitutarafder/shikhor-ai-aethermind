@@ -197,12 +197,12 @@ export function installStaticDemoFetch(): void {
     if (path === '/api/v1/auth/login' || path === '/api/v1/auth/register') {
       let phone = '01712345678';
       let fullName = 'কৃষক করিম (ডেমো)';
-      let role: 'farmer' | 'owner' | 'buyer' | 'admin' = 'farmer';
+      let role: 'farmer' | 'owner' | 'buyer' | 'expert' | 'admin' = 'farmer';
       try {
         const body = init?.body ? JSON.parse(String(init.body)) : {};
         if (body.phone) phone = String(body.phone);
         if (body.full_name) fullName = String(body.full_name);
-        if (body.role && ['farmer', 'owner', 'buyer', 'admin'].includes(body.role)) {
+        if (body.role && ['farmer', 'owner', 'buyer', 'expert', 'admin'].includes(body.role)) {
           role = body.role;
         } else if (phone.endsWith('0000')) {
           role = 'admin';
@@ -213,6 +213,9 @@ export function installStaticDemoFetch(): void {
         } else if (phone.endsWith('2222')) {
           role = 'owner';
           fullName = 'যন্ত্র মালিক (ডেমো)';
+        } else if (phone.endsWith('3333')) {
+          role = 'expert';
+          fullName = 'কৃষি বিশেষজ্ঞ (ডেমো)';
         }
       } catch {
         // Use default demo farmer
@@ -518,6 +521,61 @@ export function installStaticDemoFetch(): void {
         totalRegisteredFarmers: 6,
         totalCropCasesSubmitted: 4,
         goNoGoReadiness: 'pilot_ready',
+      });
+    }
+    if (path === '/api/v1/expert/cases/pending') {
+      return jsonResponse([
+        {
+          id: 'demo-exp-case-1',
+          userId: 'demo-farmer-1',
+          cropType: 'paddy',
+          symptomsDescription: 'ধানের পাতার কিনারা শুকিয়ে হলুদ হয়ে যাচ্ছে ও বাদামি দাগ দেখা যাচ্ছে।',
+          imageFilename: '/demo-crops/demo_rice_leaf.jpg',
+          status: 'uncertain',
+          possibleCondition: 'সম্ভাব্য পাতা পোড়া / ব্লাস্ট (বিশেষজ্ঞ যাচাই প্রয়োজন)',
+          confidence: 0.48,
+          confidenceBand: 'low',
+          reasonSummary: ['এআই কনফিডেন্স ৫০%-এর নিচে থাকায় কৃষি বিশেষজ্ঞের কাছে পাঠানো হয়েছে।'],
+          primarySolution: 'সুষম সার ও পানি ব্যবস্থাপনা বজায় রাখুন।',
+          guidance: ['আক্রান্ত পাতা সংগ্রহ করে পরীক্ষা করুন', 'অতিরিক্ত ইউরিয়া প্রয়োগ বন্ধ রাখুন'],
+          escalationRecommended: true,
+          modelVersion: 'shikhor-vision-v1',
+          disclaimer: 'সিদ্ধান্ত সহায়ক এআই ফলাফল; চূড়ান্ত পরামর্শের জন্য বিশেষজ্ঞ পর্যালোচনা চলছে।',
+          isReviewedByExpert: false,
+          createdAt: new Date().toISOString(),
+        },
+        {
+          id: 'demo-exp-case-2',
+          userId: 'demo-farmer-2',
+          cropType: 'potato',
+          symptomsDescription: 'কুয়াশার পর আলু গাছের নিচের পাতায় কালচে পচন দেখা যাচ্ছে।',
+          imageFilename: '/demo-crops/demo_potato_leaf.jpg',
+          status: 'uncertain',
+          possibleCondition: 'সম্ভাব্য নাবি ধসা (Late Blight) ঝুঁকি',
+          confidence: 0.56,
+          confidenceBand: 'low',
+          reasonSummary: ['আবহাওয়ায় আর্দ্রতা বেশি থাকায় দ্রুত বিশেষজ্ঞ পরামর্শ সুপারিশ করা হয়েছে।'],
+          primarySolution: 'আক্রান্ত গাছ আলাদা করুন ও পানি নিষ্কাশন নিশ্চিত করুন।',
+          guidance: ['জমিতে অতিরিক্ত সেচ দেওয়া সাময়িক বন্ধ রাখুন'],
+          escalationRecommended: true,
+          modelVersion: 'shikhor-vision-v1',
+          disclaimer: 'সিদ্ধান্ত সহায়ক এআই ফলাফল।',
+          isReviewedByExpert: false,
+          createdAt: new Date().toISOString(),
+        },
+      ]);
+    }
+    if (path.startsWith('/api/v1/expert/cases/') && path.endsWith('/review')) {
+      return jsonResponse({
+        id: 'demo-review-1',
+        cropCaseId: path.split('/')[5] || 'demo-exp-case-1',
+        expertId: 'demo-user-expert',
+        expertName: 'কৃষি বিশেষজ্ঞ (ডেমো)',
+        reviewedDiagnosis: 'যাচাইকৃত রোগ নির্ণয় সম্পন্ন',
+        prescribedTreatment: 'অনুমোদিত কৃষি ব্যবস্থাপনা ও নিরাপদ পরিচর্যা নির্দেশিকা প্রেরিত হয়েছে।',
+        severityLevel: 'moderate',
+        expertNotes: 'পরবর্তী ৩ দিন পর্যবেক্ষণে রাখুন।',
+        createdAt: new Date().toISOString(),
       });
     }
     if (path === '/api/v1/admin/metrics') {
