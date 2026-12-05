@@ -187,11 +187,17 @@ export function installStaticDemoFetch(): void {
   const originalFetch = window.fetch.bind(window);
   window.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const urlStr = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
-    if (!urlStr.startsWith('/api/v1/')) {
+    let parsed: URL;
+    try {
+      parsed = new URL(urlStr, window.location.origin);
+    } catch {
+      return originalFetch(input, init);
+    }
+    if (parsed.origin !== window.location.origin || !parsed.pathname.startsWith('/api/v1/')) {
       return originalFetch(input, init);
     }
 
-    const path = urlStr.split('?')[0];
+    const path = parsed.pathname;
 
     // Auth endpoints for static Vercel prototype preview
     if (path === '/api/v1/auth/login' || path === '/api/v1/auth/register') {
