@@ -1,0 +1,225 @@
+/**
+ * Static Round 1 Frontend Prototype Mock Data (Aethermind 2026 Rule 3.2 & 5.3).
+ * Provides realistic UI preview responses when deployed as a static frontend-only prototype.
+ */
+
+function jsonResponse(data: unknown, status = 200): Response {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+
+const DEMO_BULLETINS = [
+  {
+    id: 'demo-b1',
+    titleBn: 'রবি মৌসুমে ক্ষুদ্র কৃষকদের বিনামূল্যে সার ও বীজ প্রণোদনা',
+    category: 'subsidy_fertilizer',
+    summaryBn:
+      'সরকার প্রতি মৌসুমে ক্ষুদ্র ও প্রান্তিক কৃষকদের মাঝে বিনামূল্যে বীজ ও সার প্রণোদনা দিয়ে থাকে। ইউনিয়ন বা উপজেলা কৃষি অফিসে যোগাযোগ করুন।',
+    eligibilityBn: 'ক্ষুদ্র ও প্রান্তিক কৃষক (উপজেলা কৃষি অফিসের তালিকাভুক্ত)।',
+    howToApplyBn: 'NID ও কৃষক কার্ড নিয়ে স্থানীয় উপ-সহকারী কৃষি কর্মকর্তার সাথে যোগাযোগ করুন।',
+    sourceName: 'কৃষি মন্ত্রণালয় (MoA)',
+    sourceUrl: 'https://moa.gov.bd',
+    deadlineDate: '২০২৬-১২-৩১',
+    isBreaking: true,
+    isActive: true,
+    createdAt: '2026-12-01T06:00:00Z',
+  },
+  {
+    id: 'demo-b2',
+    titleBn: 'স্বল্প সুদে কৃষি ও শস্য ঋণ নির্দেশিকা (বাংলাদেশ কৃষি ব্যাংক)',
+    category: 'krishi_loan',
+    summaryBn:
+      'শস্য ও মৎস্য চাষে নির্ধারিত নীতিমালার আওতায় স্বল্প সুদে কৃষি ঋণ দেওয়া হয়।',
+    eligibilityBn: 'প্রকৃত কৃষক (জমির কাগজ বা বর্গাচাষি প্রত্যয়নসহ)।',
+    howToApplyBn: 'নিকটস্থ বাংলাদেশ কৃষি ব্যাংক, সোনালী ব্যাংক বা অগ্রণী ব্যাংক শাখায় আবেদন করুন।',
+    sourceName: 'বাংলাদেশ কৃষি ব্যাংক (BKB)',
+    sourceUrl: 'https://krishibank.org.bd',
+    deadlineDate: null,
+    isBreaking: true,
+    isActive: true,
+    createdAt: '2026-12-02T06:00:00Z',
+  },
+  {
+    id: 'demo-b3',
+    titleBn: 'কৃষক কার্ড ও কৃষি তথ্য সেবা (হেল্পলাইন ১৬১২৩)',
+    category: 'krishok_card',
+    summaryBn:
+      'সরকারি সার, বীজ ও যন্ত্র ভর্তুকির জন্য কৃষক কার্ড থাকা জরুরি। যেকোনো তথ্যের জন্য ১৬১২৩ নম্বরে কল করুন।',
+    eligibilityBn: 'বাংলাদেশের নিবন্ধিত কৃষক।',
+    howToApplyBn: 'উপজেলা কৃষি অফিস থেকে ফরম সংগ্রহ করে NID ও ছবিসহ জমা দিন।',
+    sourceName: 'কৃষি তথ্য সার্ভিস (AIS)',
+    sourceUrl: 'https://ais.gov.bd',
+    deadlineDate: null,
+    isBreaking: false,
+    isActive: true,
+    createdAt: '2026-12-03T06:00:00Z',
+  },
+];
+
+const DEMO_CROP_LISTINGS = [
+  {
+    id: 'demo-crop-1',
+    farmerId: 'demo-farmer-1',
+    farmerName: 'কৃষক করিম',
+    cropName: 'বোরো ধান ব্রি-২৮',
+    category: 'paddy',
+    quantity: 80,
+    quantityUnit: 'maund',
+    pricePerUnit: 1250,
+    expectedHarvestDate: '2026-12-20',
+    district: 'বগুড়া',
+    upazila: 'শেরপুর',
+    description: 'শুকনো ও পরিষ্কার গ্রেড-এ বোরো ধান',
+    status: 'active',
+    createdAt: '2026-12-01T08:00:00Z',
+  },
+  {
+    id: 'demo-crop-2',
+    farmerId: 'demo-farmer-2',
+    farmerName: 'কৃষক রহিম',
+    cropName: 'মিনিকেট ধান',
+    category: 'paddy',
+    quantity: 50,
+    quantityUnit: 'maund',
+    pricePerUnit: 1400,
+    expectedHarvestDate: '2026-12-22',
+    district: 'দিনাজপুর',
+    upazila: 'বীরগঞ্জ',
+    description: 'উন্নত মানের শুকনো মিনিকেট ধান',
+    status: 'active',
+    createdAt: '2026-12-02T08:00:00Z',
+  },
+  {
+    id: 'demo-crop-3',
+    farmerId: 'demo-farmer-3',
+    farmerName: 'কৃষক জব্বার',
+    cropName: 'ডায়মন্ড আলু',
+    category: 'potato',
+    quantity: 1200,
+    quantityUnit: 'kg',
+    pricePerUnit: 32,
+    expectedHarvestDate: '2026-12-25',
+    district: 'মুন্সিগঞ্জ',
+    upazila: 'সদর',
+    description: 'তাজা বাছাইকৃত আলু',
+    status: 'active',
+    createdAt: '2026-12-03T08:00:00Z',
+  },
+];
+
+const DEMO_EQUIPMENT = [
+  {
+    id: 'demo-eq-1',
+    ownerId: 'demo-owner-1',
+    ownerName: 'আলম এগ্রো সার্ভিস',
+    name: 'কুবোটা পাওয়ার টিলার (১২ হর্স)',
+    equipmentType: 'power_tiller',
+    priceAmount: 650,
+    priceUnit: 'per_hour',
+    district: 'বগুড়া',
+    upazila: 'শেরপুর',
+    approxLatitude: 24.85,
+    approxLongitude: 89.37,
+    distanceKm: 2.4,
+    rankingScore: 0.18,
+    normalizedPriceScore: 0.1,
+    normalizedDistanceScore: 0.33,
+    isAvailable: true,
+    averageRating: 4.8,
+    ratingCount: 14,
+  },
+  {
+    id: 'demo-eq-2',
+    ownerId: 'demo-owner-2',
+    ownerName: 'সবুজ যন্ত্র ভাণ্ডার',
+    name: 'ইয়ানমার কম্বাইন হারভেস্টার',
+    equipmentType: 'harvester',
+    priceAmount: 2500,
+    priceUnit: 'per_acre',
+    district: 'বগুড়া',
+    upazila: 'সদর',
+    approxLatitude: 24.87,
+    approxLongitude: 89.39,
+    distanceKm: 4.8,
+    rankingScore: 0.34,
+    normalizedPriceScore: 0.3,
+    normalizedDistanceScore: 0.42,
+    isAvailable: true,
+    averageRating: 4.6,
+    ratingCount: 9,
+  },
+];
+
+const DEMO_KNOWLEDGE = [
+  {
+    id: 'demo-k-1',
+    cropType: 'paddy',
+    category: 'disease',
+    titleBn: 'ধানের ব্লাস্ট রোগ প্রতিরোধ ও নিরাপদ ব্যবস্থাপনা',
+    titleEn: 'Rice Blast Prevention',
+    summaryBn: 'নাইট্রোজেন সার পরিমিত ব্যবহার ও আক্রান্ত জমিতে পানি ধরে রাখা জরুরি।',
+    contentBn:
+      'ধানের পাতায় চোখ আকৃতির দাগ দেখা গেলে অতিরিক্ত ইউরিয়া প্রয়োগ বন্ধ করুন এবং স্থানীয় SAAO-এর পরামর্শ নিন।',
+    recommendedPracticesBn: 'সুষম পটাশ সার প্রয়োগ ও পরিচ্ছন্ন জমি ব্যবস্থাপনা।',
+    version: 1,
+    publishedAt: '2026-12-01T00:00:00Z',
+    updatedAt: '2026-12-01T00:00:00Z',
+  },
+];
+
+export function installStaticDemoFetch(): void {
+  const originalFetch = window.fetch.bind(window);
+  window.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+    const urlStr = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+    if (!urlStr.startsWith('/api/v1/')) {
+      return originalFetch(input, init);
+    }
+
+    const path = urlStr.split('?')[0];
+    if (path === '/api/v1/knowledge/bulletins') return jsonResponse(DEMO_BULLETINS);
+    if (path === '/api/v1/crop-listings') {
+      return jsonResponse({ items: DEMO_CROP_LISTINGS, total: DEMO_CROP_LISTINGS.length });
+    }
+    if (path === '/api/v1/crop-listings/orders/me') return jsonResponse([]);
+    if (path === '/api/v1/crop-listings/saved-searches') return jsonResponse([]);
+    if (path === '/api/v1/equipment') {
+      return jsonResponse({ items: DEMO_EQUIPMENT, total: DEMO_EQUIPMENT.length });
+    }
+    if (path === '/api/v1/knowledge') {
+      return jsonResponse({
+        articles: DEMO_KNOWLEDGE,
+        totalCount: DEMO_KNOWLEDGE.length,
+        latestVersion: 1,
+        syncedAt: new Date().toISOString(),
+      });
+    }
+    if (path === '/api/v1/notifications/unread-count') return jsonResponse({ unreadCount: 0 });
+    if (path === '/api/v1/notifications') return jsonResponse([]);
+    if (path === '/api/v1/weather/forecast') {
+      return jsonResponse({
+        district: 'বগুড়া',
+        providerName: 'Static Prototype Preview',
+        forecastTimestamp: new Date().toISOString(),
+        isStale: false,
+        currentTempC: 24,
+        humidityPct: 68,
+        rainProbabilityPct: 15,
+        windSpeedKmh: 9,
+        conditionBn: 'হালকা রৌদ্রোজ্জ্বল',
+        dailyForecast: [],
+        activityWindows: [
+          {
+            activity: 'সেচ ও সার প্রয়োগ',
+            status: 'recommended',
+            reasonBn: 'আগামী ২৪ ঘণ্টায় ভারী বৃষ্টির সম্ভাবনা কম।',
+          },
+        ],
+      });
+    }
+
+    // Fallback empty OK response for prototype routes
+    return jsonResponse([]);
+  };
+}
