@@ -495,6 +495,24 @@ export function installStaticDemoFetch(): void {
     if (path === '/api/v1/jobs/stats') {
       return jsonResponse({ pending: 1, processing: 0, completed: 4, failed: 0, dlq: 0 });
     }
+    if (path === '/api/v1/pilot/config') {
+      return jsonResponse({
+        pilot_name: 'Shikhor AI Bogura & Dinajpur Pilot',
+        pilot_phase: 'Round 1 Prototype',
+        approved_districts: [
+          { code: 'bogura', name_bn: 'বগুড়া', name_en: 'Bogura', focus: 'ধান ও আলু' },
+          { code: 'dinajpur', name_bn: 'দিনাজপুর', name_en: 'Dinajpur', focus: 'ধান ও ভুট্টা' },
+        ],
+        approved_crops: [
+          { code: 'paddy', name_bn: 'ধান', season: 'বোরো / আমন' },
+          { code: 'potato', name_bn: 'আলু', season: 'রবি' },
+        ],
+        onboarding_checklist: [
+          { step: 'জেলা নির্বাচন', desc_bn: 'আপনার জেলা ও মৌসুম সেট করুন।' },
+        ],
+        ai_limitations_notice: 'AI পরামর্শ সিদ্ধান্ত সহায়ক; জরুরি রোগের ক্ষেত্রে SAAO-এর সাথে পরামর্শ করুন।',
+      });
+    }
     if (path === '/api/v1/pilot/metrics') {
       return jsonResponse({
         totalRegisteredFarmers: 6,
