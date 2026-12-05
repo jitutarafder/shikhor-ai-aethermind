@@ -178,7 +178,78 @@ export function installStaticDemoFetch(): void {
     }
 
     const path = urlStr.split('?')[0];
+
+    // Auth endpoints for static Vercel prototype preview
+    if (path === '/api/v1/auth/login' || path === '/api/v1/auth/register') {
+      let phone = '01712345678';
+      let fullName = 'কৃষক করিম (ডেমো)';
+      let role: 'farmer' | 'owner' | 'buyer' | 'admin' = 'farmer';
+      try {
+        const body = init?.body ? JSON.parse(String(init.body)) : {};
+        if (body.phone) phone = String(body.phone);
+        if (body.full_name) fullName = String(body.full_name);
+        if (body.role && ['farmer', 'owner', 'buyer', 'admin'].includes(body.role)) {
+          role = body.role;
+        } else if (phone.endsWith('0000')) {
+          role = 'admin';
+          fullName = 'অ্যাডমিন (ডেমো)';
+        } else if (phone.endsWith('1111')) {
+          role = 'buyer';
+          fullName = 'প্রো ক্রেতা (ডেমো)';
+        } else if (phone.endsWith('2222')) {
+          role = 'owner';
+          fullName = 'যন্ত্র মালিক (ডেমো)';
+        }
+      } catch {
+        // Use default demo farmer
+      }
+      const demoUser = {
+        id: `demo-user-${role}`,
+        phone,
+        email: `${role}@shikhor.demo`,
+        fullName,
+        role,
+        isActive: true,
+        isVerified: true,
+        isEmailVerified: true,
+        isNidVerified: true,
+        nidVerificationStatus: 'approved',
+        hasProfile: true,
+      };
+      localStorage.setItem('shikhor_static_demo_user', JSON.stringify(demoUser));
+      return jsonResponse({
+        accessToken: `demo-access-token-${role}`,
+        refreshToken: `demo-refresh-token-${role}`,
+      });
+    }
+
+    if (path === '/api/v1/auth/me') {
+      const saved = localStorage.getItem('shikhor_static_demo_user');
+      if (saved) {
+        return jsonResponse(JSON.parse(saved));
+      }
+      return jsonResponse({
+        id: 'demo-user-farmer',
+        phone: '01712345678',
+        email: 'farmer@shikhor.demo',
+        fullName: 'কৃষক করিম (ডেমো)',
+        role: 'farmer',
+        isActive: true,
+        isVerified: true,
+        isEmailVerified: true,
+        isNidVerified: true,
+        nidVerificationStatus: 'approved',
+        hasProfile: true,
+      });
+    }
+
+    if (path === '/api/v1/auth/logout') {
+      localStorage.removeItem('shikhor_static_demo_user');
+      return jsonResponse({ ok: true });
+    }
+
     if (path === '/api/v1/knowledge/bulletins') return jsonResponse(DEMO_BULLETINS);
+    if (path === '/api/v1/admin/bulletins') return jsonResponse(DEMO_BULLETINS);
     if (path === '/api/v1/crop-listings') {
       return jsonResponse({ items: DEMO_CROP_LISTINGS, total: DEMO_CROP_LISTINGS.length });
     }
@@ -195,8 +266,41 @@ export function installStaticDemoFetch(): void {
         syncedAt: new Date().toISOString(),
       });
     }
-    if (path === '/api/v1/notifications/unread-count') return jsonResponse({ unreadCount: 0 });
-    if (path === '/api/v1/notifications') return jsonResponse([]);
+    if (path === '/api/v1/notifications/unread-count') return jsonResponse({ unreadCount: 1 });
+    if (path === '/api/v1/notifications') {
+      return jsonResponse([
+        {
+          id: 'demo-notif-1',
+          title: 'নতুন কৃষি সুবিধা: রবি মৌসুমে সার ও বীজ প্রণোদনা',
+          message: 'উপজেলা কৃষি অফিসের মাধ্যমে বিনামূল্যে সার ও বীজ বিতরণ চলছে।',
+          notificationType: 'agri_bulletin',
+          link: '/',
+          isRead: false,
+          createdAt: new Date().toISOString(),
+        },
+      ]);
+    }
+    if (path === '/api/v1/payments/subscriptions/me') return jsonResponse(null);
+    if (path === '/api/v1/admin/metrics') {
+      return jsonResponse({
+        totalUsers: 12,
+        farmersCount: 6,
+        buyersCount: 3,
+        ownersCount: 2,
+        expertsCount: 1,
+        activeCropListings: 3,
+        totalRentalRequests: 4,
+        pendingModerationReports: 0,
+        totalAuditEvents: 8,
+        paidRentalGmvBdt: 7500,
+        paidCropOrderGmvBdt: 25000,
+        platformRevenueBdt: 2100,
+        paidTransactionsCount: 5,
+        activeProSubscriptionsCount: 2,
+        systemStatus: 'healthy',
+        timestamp: new Date().toISOString(),
+      });
+    }
     if (path === '/api/v1/weather/forecast') {
       return jsonResponse({
         district: 'বগুড়া',
